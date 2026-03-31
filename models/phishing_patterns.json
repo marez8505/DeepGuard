@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "description": "AI-generated phishing detection patterns for DeepGuard",
+  "urgency_phrases": [
+    "immediate action required",
+    "account will be suspended",
+    "verify your account immediately",
+    "your account has been compromised",
+    "unusual activity detected",
+    "security alert",
+    "limited time",
+    "expires in 24 hours",
+    "click here immediately",
+    "urgent: action needed",
+    "your access will be terminated",
+    "confirm your identity now",
+    "last warning",
+    "final notice",
+    "act now to avoid",
+    "your account is at risk",
+    "suspicious login attempt",
+    "we have detected",
+    "unauthorized access",
+    "immediate response required"
+  ],
+  "brand_impersonation": [
+    "paypal", "amazon", "microsoft", "apple", "google", "facebook",
+    "netflix", "bank of america", "chase", "wells fargo", "citibank",
+    "irs", "social security", "medicare", "fedex", "ups", "usps",
+    "linkedin", "twitter", "instagram", "dropbox", "adobe", "docusign"
+  ],
+  "credential_harvesting": [
+    "enter your password",
+    "confirm your password",
+    "update your payment",
+    "verify your credit card",
+    "provide your social security",
+    "enter your pin",
+    "confirm your account details",
+    "update billing information",
+    "verify your identity",
+    "complete verification",
+    "unlock your account",
+    "restore access",
+    "reset credentials",
+    "re-enter your information"
+  ],
+  "ai_linguistic_markers": {
+    "hedging_with_urgency": [
+      "please be advised that",
+      "we want to inform you that",
+      "we are reaching out to notify",
+      "this is to inform you",
+      "kindly note that",
+      "we would like to bring to your attention",
+      "as per our records",
+      "pursuant to our policy",
+      "in accordance with our security protocols",
+      "as a valued customer"
+    ],
+    "over_polite": [
+      "thank you for your continued trust",
+      "we appreciate your patience",
+      "we value your relationship with us",
+      "your satisfaction is our priority",
+      "we sincerely apologize for any inconvenience",
+      "please do not hesitate to contact us",
+      "we remain at your disposal",
+      "with warm regards",
+      "hoping this finds you well",
+      "we trust this message finds you"
+    ],
+    "ai_transition_phrases": [
+      "furthermore,",
+      "additionally,",
+      "in conclusion,",
+      "to summarize,",
+      "moving forward,",
+      "as mentioned above,",
+      "as previously stated,",
+      "in light of this,",
+      "taking into consideration",
+      "with that being said"
+    ],
+    "perfect_corporate_tone": [
+      "to ensure the security of your account",
+      "to maintain the integrity of our platform",
+      "to protect your personal information",
+      "as part of our ongoing security measures",
+      "in compliance with our terms of service",
+      "to provide you with the best experience",
+      "to safeguard your sensitive information",
+      "in an effort to enhance security",
+      "as a precautionary measure",
+      "to verify the legitimacy of this activity"
+    ]
+  },
+  "suspicious_urls": [
+    "bit.ly", "tinyurl", "t.co",
+    "login", "signin", "verify",
+    "secure", "account", "update",
+    "confirm", "validate"
+  ],
+  "phishing_score_weights": {
+    "urgency_phrase": 8,
+    "brand_impersonation": 12,
+    "credential_harvesting": 15,
+    "hedging_with_urgency": 10,
+    "over_polite": 5,
+    "ai_transition_phrases": 6,
+    "perfect_corporate_tone": 7,
+    "suspicious_url": 10,
+    "request_for_action": 8,
+    "threat_of_consequence": 12
+  }
+}

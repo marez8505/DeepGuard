@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "description": "Natural human voice characteristic baselines for deepfake audio detection",
+  "pitch": {
+    "male_fundamental_hz": {"min": 85, "max": 180, "mean": 120, "std": 20},
+    "female_fundamental_hz": {"min": 165, "max": 265, "mean": 210, "std": 25},
+    "child_fundamental_hz": {"min": 200, "max": 400, "mean": 300, "std": 40},
+    "natural_jitter_percent": {"min": 0.2, "max": 1.5, "mean": 0.5},
+    "synthetic_jitter_percent": {"min": 0.0, "max": 0.2, "mean": 0.05},
+    "pitch_variance_natural_min": 15.0,
+    "pitch_variance_synthetic_max": 8.0
+  },
+  "formants": {
+    "vowel_f1_hz": {
+      "a": {"mean": 800, "std": 80},
+      "e": {"mean": 400, "std": 50},
+      "i": {"mean": 300, "std": 40},
+      "o": {"mean": 500, "std": 60},
+      "u": {"mean": 320, "std": 45}
+    },
+    "vowel_f2_hz": {
+      "a": {"mean": 1200, "std": 120},
+      "e": {"mean": 2300, "std": 150},
+      "i": {"mean": 2700, "std": 180},
+      "o": {"mean": 1000, "std": 100},
+      "u": {"mean": 800, "std": 90}
+    },
+    "transition_rate_natural_hz_per_ms": 20,
+    "transition_rate_synthetic_hz_per_ms": 5
+  },
+  "spectral": {
+    "natural_spectral_tilt_db_per_octave": -6.0,
+    "synthetic_spectral_tilt_range": [-3.0, -9.0],
+    "high_freq_energy_ratio_natural": {
+      "4000_8000hz": 0.15,
+      "8000_16000hz": 0.08
+    },
+    "high_freq_energy_ratio_synthetic": {
+      "4000_8000hz": 0.05,
+      "8000_16000hz": 0.02
+    },
+    "vocoder_artifact_frequency_bands": [
+      [3500, 4500],
+      [7000, 8000],
+      [11000, 12000]
+    ]
+  },
+  "silence": {
+    "natural_pause_variation_ms": {"min": 50, "max": 500, "std": 120},
+    "synthetic_pause_variation_ms": {"min": 150, "max": 200, "std": 20},
+    "natural_silence_uniformity_max": 0.3,
+    "synthetic_silence_uniformity_min": 0.7
+  },
+  "shimmer": {
+    "natural_shimmer_db": {"mean": 0.3, "std": 0.1},
+    "synthetic_shimmer_db": {"mean": 0.05, "std": 0.02},
+    "natural_shimmer_apq": {"mean": 3.1, "std": 0.8},
+    "synthetic_shimmer_apq": {"mean": 0.5, "std": 0.2}
+  },
+  "thresholds": {
+    "deepfake_score_high": 75,
+    "deepfake_score_medium": 50,
+    "deepfake_score_low": 25,
+    "min_audio_duration_seconds": 1.0,
+    "min_sample_rate_hz": 8000
+  }
+}

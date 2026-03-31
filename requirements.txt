@@ -1,0 +1,20 @@
+# DeepGuard Dependencies
+# All detection algorithms are pure Python (stdlib only).
+# jinja2 is optional — used for enhanced HTML report templates.
+# Pillow is optional — used for enhanced image format support.
+
+# Optional: Enhanced HTML report generation
+# jinja2>=3.1.0
+
+# Optional: Enhanced image analysis (JPEG, PNG, BMP, TIFF, WebP support)
+# Pillow>=9.0.0
+
+# Core: Python 3.8+ standard library only (no required external dependencies)
+# - struct    — WAV file parsing
+# - math      — Signal processing, FFT
+# - json      — Model data loading
+# - re        — Pattern matching
+# - collections — Counter for vocabulary analysis
+# - datetime  — Temporal analysis
+# - argparse  — CLI
+# - hashlib   — File fingerprinting
