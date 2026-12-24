@@ -25,6 +25,36 @@ MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "models")
 
 
 # ─────────────────────────────────────────────
+# Terminal Output Sanitization
+# ─────────────────────────────────────────────
+
+# ANSI escape sequences (CSI, OSC, and two-byte escapes) plus any remaining
+# C0 controls except tab/newline and C1 controls. These can carry OSC/CSI
+# sequences used to spoof terminal output when untrusted metadata is printed.
+_ANSI_ESCAPE_RE = re.compile(
+    r"\x1b\[[0-?]*[ -/]*[@-~]"            # CSI sequences
+    r"|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)"  # OSC strings (BEL or ST terminated)
+    r"|\x1b[@-Z\\-_]"                      # two-byte escapes
+)
+_TERMINAL_CONTROL_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+
+
+def sanitize_terminal(text: Any) -> str:
+    """Strip terminal escape and control sequences from untrusted text.
+
+    Removes ANSI CSI/OSC/two-byte escape sequences and remaining C0/C1 controls
+    so values read from scanned files cannot spoof the terminal. Printable text,
+    tabs, and newlines are preserved.
+    """
+    if text is None:
+        return ""
+    if not isinstance(text, str):
+        text = str(text)
+    text = _ANSI_ESCAPE_RE.sub("", text)
+    return _TERMINAL_CONTROL_RE.sub("", text)
+
+
+# ─────────────────────────────────────────────
 # Text Utilities
 # ─────────────────────────────────────────────
 

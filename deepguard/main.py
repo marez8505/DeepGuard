@@ -25,7 +25,7 @@ from datetime import datetime
 from typing import Dict, Optional
 
 from deepguard import __version__
-from deepguard.utils import read_text_file, parse_eml, Timer
+from deepguard.utils import read_text_file, parse_eml, sanitize_terminal, Timer
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -157,7 +157,7 @@ def cmd_analyze_text(args):
             if filepath.lower().endswith('.eml'):
                 eml = parse_eml(filepath)
                 text = eml['body']
-                print(f"  {C.DIM}Parsed email: {eml['headers'].get('Subject', 'No subject')}{C.RESET}")
+                print(f"  {C.DIM}Parsed email: {sanitize_terminal(eml['headers'].get('Subject', 'No subject'))}{C.RESET}")
             else:
                 text = read_text_file(filepath)
         except Exception as e:
@@ -249,7 +249,7 @@ def cmd_analyze_audio(args):
     scorer = RiskScorer()
     risk = scorer.score_single(result, context="audio")
 
-    print_result_banner(risk, label=os.path.basename(args.input))
+    print_result_banner(risk, label=sanitize_terminal(os.path.basename(args.input)))
     print_findings(risk.get("all_findings", []))
 
     sub = result.get("metadata", {}).get("sub_scores", {})
@@ -290,7 +290,7 @@ def cmd_analyze_image(args):
     scorer = RiskScorer()
     risk = scorer.score_single(result, context="image")
 
-    print_result_banner(risk, label=os.path.basename(args.input))
+    print_result_banner(risk, label=sanitize_terminal(os.path.basename(args.input)))
     print_findings(risk.get("all_findings", []))
 
     sub = result.get("metadata", {}).get("sub_scores", {})
@@ -323,7 +323,7 @@ def cmd_analyze_profile(args):
         profile_data = json.load(f)
 
     username = profile_data.get("username", "unknown")
-    print(f"  Analyzing profile: @{username}...\n")
+    print(f"  Analyzing profile: @{sanitize_terminal(username)}...\n")
     timer = Timer()
 
     from deepguard.profile_analyzer.synthetic_profile import SyntheticProfileDetector
@@ -335,7 +335,7 @@ def cmd_analyze_profile(args):
     scorer = RiskScorer()
     risk = scorer.score_single(result, context="profile")
 
-    print_result_banner(risk, label=f"@{username}")
+    print_result_banner(risk, label=f"@{sanitize_terminal(username)}")
     print_findings(risk.get("all_findings", []))
 
     sub = result.get("metadata", {}).get("sub_scores", {})
@@ -373,8 +373,8 @@ def cmd_scan_email(args):
     sender = eml['headers'].get('From', 'Unknown sender')
     body = eml['body']
 
-    print(f"  {C.DIM}From:{C.RESET}    {sender}")
-    print(f"  {C.DIM}Subject:{C.RESET} {subject}\n")
+    print(f"  {C.DIM}From:{C.RESET}    {sanitize_terminal(sender)}")
+    print(f"  {C.DIM}Subject:{C.RESET} {sanitize_terminal(subject)}\n")
 
     from deepguard.text_analyzer.llm_detector import LLMDetector
     from deepguard.text_analyzer.phishing_detector import PhishingDetector
@@ -400,7 +400,7 @@ def cmd_scan_email(args):
     scorer = RiskScorer()
     risk = scorer.score(results, context="email")
 
-    print_result_banner(risk, label=subject[:50])
+    print_result_banner(risk, label=sanitize_terminal(subject[:50]))
     print_findings(risk.get("all_findings", []))
 
     print(f"\n  {C.DIM}AI Crafting Probability: {phish_raw.get('ai_crafted_probability', 0)*100:.1f}%{C.RESET}")
